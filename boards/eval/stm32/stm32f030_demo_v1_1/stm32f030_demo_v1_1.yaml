@@ -1,0 +1,13 @@
+identifier: stm32f030_demo_v1_1
+name: STM32F030 Demo Board V1.1
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 4
+flash: 16
+supported:
+  - uart
+  - gpio
+  - adc

@@ -1,0 +1,59 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+    zephyr,user {
+        /* PA7: DIN of WS2812; PA0: button connected to GND. */
+        ws2812-gpios = <&gpioa 0 GPIO_ACTIVE_HIGH>;
+        button-gpios = <&gpioa 7 GPIO_ACTIVE_LOW>;
+        led-count = <12>;
+    };
+};
+
+/* All application-specific changes stay in the overlay. */
+&spi1 {
+    status = "disabled";
+};
+
+&dma1 {
+    status = "disabled";
+};
+
+&usart1 {
+    status = "disabled";
+};
+
+&iwdg {
+    status = "disabled";
+};
+
+&clk_hse {
+    status = "disabled";
+};
+
+&clk_hsi {
+    status = "okay";
+};
+
+&pll {
+    prediv = <1>;
+    mul = <12>;
+    clocks = <&clk_hsi>;
+    status = "okay";
+};
+
+&rcc {
+    clocks = <&pll>;
+    clock-frequency = <DT_FREQ_M(48)>;
+    ahb-prescaler = <1>;
+    apb1-prescaler = <1>;
+};
+
+&adc1_common {
+    st,adc-clock-source = "SYNC";
+    st,adc-prescaler = <4>;
+    status = "okay";
+};
+
+&adc1 {
+    status = "okay";
+};
